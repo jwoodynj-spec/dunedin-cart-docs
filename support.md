@@ -25,9 +25,10 @@ Yes, once the app has been approved by Apple for the CarPlay navigation
 entitlement. CarPlay support focuses on destination selection and active
 route status, per Apple's CarPlay design guidelines.
 
----
+<!--
+Published at: https://jwoodynj-spec.github.io/dunedin-cart-docs/support.html
+— that's the URL to enter as the Support URL in App Store Connect. This
+file is the source draft; the published copy lives in the separate public
+`dunedin-cart-docs` repo and should be kept in sync with this one.
+-->
 
-_Published at: https://jwoodynj-spec.github.io/dunedin-cart-docs/support.html_
-_— that's the URL to enter as the Support URL in App Store Connect. This_
-_file is the source draft; the published copy lives in the separate public_
-_`dunedin-cart-docs` repo and should be kept in sync with this one._

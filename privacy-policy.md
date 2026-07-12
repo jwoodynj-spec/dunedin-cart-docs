@@ -50,9 +50,10 @@ new version will be published at this same URL.
 
 Questions about this policy: **jwoodynj@gmail.com**
 
----
+<!--
+Published at: https://jwoodynj-spec.github.io/dunedin-cart-docs/privacy-policy.html
+— that's the URL to enter as the Privacy Policy URL in App Store Connect.
+This file is the source draft; the published copy lives in the separate
+public `dunedin-cart-docs` repo and should be kept in sync with this one.
+-->
 
-_Published at: https://jwoodynj-spec.github.io/dunedin-cart-docs/privacy-policy.html_
-_— that's the URL to enter as the Privacy Policy URL in App Store Connect._
-_This file is the source draft; the published copy lives in the separate_
-_public `dunedin-cart-docs` repo and should be kept in sync with this one._
