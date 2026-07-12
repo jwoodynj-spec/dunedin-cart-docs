@@ -1,6 +1,6 @@
 # dunedin-cart-docs
 
-Public GitHub Pages site for the DunedinCart iOS app: hosts the Privacy
+Public GitHub Pages site for the CartDunedin iOS app: hosts the Privacy
 Policy and Support pages required by App Store Connect. Kept as a separate,
 public, docs-only repo so the app's private source repo doesn't need to be
 made public just to get these two pages a stable URL.

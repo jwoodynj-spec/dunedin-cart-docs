@@ -1,19 +1,19 @@
-# Privacy Policy — DunedinCart
+# Privacy Policy — CartDunedin
 
-_Last updated: 2026-07-11_
+_Last updated: 2026-07-12_
 
-DunedinCart is designed with a zero-tracking, privacy-first model. This
+CartDunedin is designed with a zero-tracking, privacy-first model. This
 policy describes exactly what the app does and does not do with your data.
 
 ## What we collect
 
-**Nothing is collected, transmitted, sold, shared, or profiled.** DunedinCart
+**Nothing is collected, transmitted, sold, shared, or profiled.** CartDunedin
 has no backend server, no account system, no analytics, and no advertising
 or tracking SDKs of any kind.
 
 ## Location
 
-DunedinCart requests "When In Use" location access solely to:
+CartDunedin requests "When In Use" location access solely to:
 
 - show your current position on the map, and
 - compute golf-cart-legal directions from your location.
@@ -32,12 +32,12 @@ or shared with us or anyone else. Deleting the app deletes your favorites.
 
 ## Third parties
 
-DunedinCart uses only Apple's native MapKit and CarPlay frameworks. It does
+CartDunedin uses only Apple's native MapKit and CarPlay frameworks. It does
 not integrate any third-party mapping, analytics, or advertising SDK.
 
 ## Children's privacy
 
-DunedinCart does not knowingly collect personal information from anyone,
+CartDunedin does not knowingly collect personal information from anyone,
 including children, because it does not collect personal information at
 all.
 
@@ -49,3 +49,10 @@ new version will be published at this same URL.
 ## Contact
 
 Questions about this policy: **jwoodynj@gmail.com**
+
+---
+
+_Published at: https://jwoodynj-spec.github.io/dunedin-cart-docs/privacy-policy.html_
+_— that's the URL to enter as the Privacy Policy URL in App Store Connect._
+_This file is the source draft; the published copy lives in the separate_
+_public `dunedin-cart-docs` repo and should be kept in sync with this one._
