@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CartDunedin — CarPlay entitlement review</title>
+<link rel="icon" href="assets/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: #F2F0EA; color: #0F2C41; -webkit-font-smoothing: antialiased; }
+  a { color: #1E586E; text-decoration: none; } a:hover { color: #0F2C41; }
+  .sora { font-family: 'Sora', system-ui, sans-serif; }
+
+  header { background: linear-gradient(180deg, #0F2C41, #14374F); color: #fff; padding: 34px 24px 30px; }
+  .hwrap { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .coin { width: 62px; height: 62px; border-radius: 31px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(198,220,230,.16); }
+  .coin img { width: 52px; height: 52px; object-fit: contain; }
+  .wordmark { font-family: 'Sora'; font-weight: 800; font-size: 27px; letter-spacing: -.02em; line-height: 1; }
+  .wordmark .o { color: #F7820D; }
+  .eyebrow { font-family: 'Sora'; font-weight: 700; font-size: 10.5px; letter-spacing: .14em; color: #7FA6BC; margin-bottom: 7px; }
+  .meta { max-width: 860px; margin: 22px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: rgba(198,220,230,.16); border: 1px solid rgba(198,220,230,.16); border-radius: 12px; overflow: hidden; }
+  .meta div { background: #123148; padding: 12px 15px; }
+  .meta dt { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; color: #7FA6BC; text-transform: uppercase; }
+  .meta dd { font-size: 14px; color: #fff; margin-top: 4px; font-weight: 600; }
+  .meta dd.mono { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; font-weight: 500; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 44px 24px 20px; }
+  section { margin-bottom: 44px; }
+  h2 { font-family: 'Sora'; font-weight: 800; font-size: 21px; letter-spacing: -.01em; }
+  h2 + p, h2 + .lede { margin-top: 12px; }
+  p { font-size: 15px; line-height: 1.68; color: #3C4C57; }
+  p + p { margin-top: 13px; }
+  .lede { font-size: 16.5px; line-height: 1.65; color: #26333D; }
+  .rule { height: 1px; background: rgba(15,44,65,.1); margin: 0 0 26px; }
+
+  figure { margin: 0; }
+  .shot { border-radius: 14px; overflow: hidden; background: #0A0A0C; border: 1px solid rgba(15,44,65,.14); box-shadow: 0 8px 26px rgba(15,44,65,.12); }
+  .shot img { width: 100%; display: block; }
+  .slot { aspect-ratio: 5 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(15,44,65,.05); border: 2px dashed rgba(30,88,110,.3); border-radius: 14px; color: #7C8D98; text-align: center; padding: 20px; }
+  .slot .name { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: #1E586E; background: rgba(30,88,110,.09); padding: 4px 10px; border-radius: 5px; }
+  .slot .hint { font-size: 12.5px; max-width: 300px; line-height: 1.5; }
+  figcaption { margin-top: 12px; }
+  .tmpl { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #0F2C41; background: rgba(198,220,230,.5); border: 1px solid rgba(30,88,110,.16); padding: 3px 8px; border-radius: 5px; margin-bottom: 7px; }
+  figcaption p { font-size: 14px; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 34px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; gap: 30px 26px; } }
+
+  video { width: 100%; display: block; background: #0A0A0C; }
+  .vidnote { font-size: 13px; color: #7C8D98; margin-top: 10px; }
+
+  ul.plain { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 1px; background: rgba(15,44,65,.1); border: 1px solid rgba(15,44,65,.1); border-radius: 12px; overflow: hidden; }
+  ul.plain li { background: #FAF9F5; padding: 13px 16px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  ul.plain code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: #1E586E; font-weight: 600; flex-shrink: 0; min-width: 208px; }
+  ul.plain span { font-size: 14px; color: #3C4C57; line-height: 1.5; }
+
+  .safety { background: rgba(124,172,92,.1); border: 1px solid rgba(124,172,92,.3); border-radius: 16px; padding: 22px 24px; }
+  .safety h2 { font-size: 18px; }
+  .safety ul { margin: 12px 0 0; padding-left: 20px; }
+  .safety li { font-size: 14.5px; line-height: 1.65; color: #33463A; margin-bottom: 7px; }
+  .safety li:last-child { margin-bottom: 0; }
+
+  footer { text-align: center; padding: 30px 24px 54px; font-size: 13px; color: #7C8D98; border-top: 1px solid rgba(15,44,65,.08); max-width: 860px; margin: 0 auto; }
+  footer a { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="coin"><img src="assets/emblem.png" alt=""></div>
+    <div>
+      <div class="eyebrow">CARPLAY ENTITLEMENT REVIEW</div>
+      <div class="wordmark">Cart<span class="o">Dunedin</span></div>
+    </div>
+  </div>
+  <dl class="meta">
+    <div><dt>Category</dt><dd>Navigation</dd></div>
+    <div><dt>Entitlement</dt><dd class="mono">carplay-maps</dd></div>
+    <div><dt>Vehicle type</dt><dd>Street-legal golf cart</dd></div>
+    <div><dt>Region</dt><dd>Dunedin, Florida</dd></div>
+  </dl>
+</header>
+
+<main>
+
+  <section>
+    <p class="lede">CartDunedin is a turn-by-turn navigation app for street-legal golf carts. Florida law restricts where carts may drive and requires them to cross major roads only at municipally approved crossing points, so standard automobile navigation routes carts onto roads they cannot legally or safely use.</p>
+    <p>The app routes exclusively over Dunedin's approved golf-cart network, provides spoken and on-screen turn-by-turn guidance with live progress and rerouting, and calls out every approved major-road crossing in advance. This page collects the CarPlay screen captures and a recorded trip supporting the entitlement request.</p>
+  </section>
+
+  <section>
+    <div class="rule"></div>
+    <h2>Recorded trip</h2>
+    <p>A single continuous session: selecting a destination, previewing the cart-legal route, guidance through an approved crossing, and arrival.</p>
+    <div style="margin-top: 18px;">
+      <div class="shot"><video controls preload="metadata" poster="assets/carplay/04-crossing.png"><source src="assets/carplay/walkthrough.mp4" type="video/mp4"></video></div>
+      <p class="vidnote">Recorded in the CarPlay Simulator.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="rule"></div>
+    <h2>Screen captures</h2>
+    <p>Each screen is built with a standard CarPlay template; the app supplies only map rendering, symbol images and strings.</p>
+
+    <div class="grid" style="margin-top: 24px;">
+
+      <figure>
+        <div class="shot"><img src="assets/carplay/01-list.png" alt="CarPlay destination list showing saved favorites with cart travel times and crossing counts"></div>
+        <figcaption>
+          <span class="tmpl">CPListTemplate</span>
+          <p><strong>Destination list.</strong> Saved favorites and recent destinations, each showing cart travel time, distance, and the number of approved crossings on the route. Text entry is not offered while driving.</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot"><img src="assets/carplay/02-preview.png" alt="CarPlay trip preview showing the proposed cart-legal route on the map"></div>
+        <figcaption>
+          <span class="tmpl">CPTrip &middot; CPRouteChoice</span>
+          <p><strong>Trip preview.</strong> The proposed cart-legal route with its approved crossings marked, and travel estimates computed at the configured cart speed limit. The driver confirms the route before guidance begins.</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot"><img src="assets/carplay/03-guidance.png" alt="CarPlay active navigation showing a maneuver instruction and distance countdown"></div>
+        <figcaption>
+          <span class="tmpl">CPNavigationSession</span>
+          <p><strong>Active guidance.</strong> Maneuver instruction with distance countdown, the following maneuver beneath it, and live arrival time, remaining duration and distance. Guidance continues without any interaction.</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot"><img src="assets/carplay/04-crossing.png" alt="CarPlay guidance calling out an approved crossing of Alt-19"></div>
+        <figcaption>
+          <span class="tmpl">CPManeuver</span>
+          <p><strong>Approved crossing call-out.</strong> The app's central safety feature. Every crossing of a major road is announced in advance, on screen and aloud, naming the road and the approved crossing point.</p>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="rule"></div>
+    <h2>CarPlay templates used</h2>
+    <ul class="plain">
+      <li><code>CPMapTemplate</code><span>Map and active route, following the vehicle's day/night appearance</span></li>
+      <li><code>CPNavigationSession</code><span>Turn-by-turn guidance, maneuvers and distance countdowns</span></li>
+      <li><code>CPTrip</code> <code style="min-width:0">CPRouteChoice</code><span>Trip preview and route selection before departure</span></li>
+      <li><code>CPListTemplate</code><span>Destination selection from favorites and recents</span></li>
+      <li><code>CPTravelEstimates</code><span>Live arrival time and remaining distance</span></li>
+      <li><code>CPManeuver</code><span>Maneuver symbols and instructions, including approved-crossing call-outs</span></li>
+    </ul>
+  </section>
+
+  <section class="safety">
+    <h2>In-car safety</h2>
+    <ul>
+      <li>The CarPlay interface is entirely template-based. No free-form or custom-drawn controls are presented beyond the map itself.</li>
+      <li>No text entry is offered in the car. Destination search and all configuration happen on iPhone.</li>
+      <li>Guidance requires no interaction once a trip begins; the driver never needs to touch the screen to continue receiving directions.</li>
+      <li>First-run setup — location permission and cart speed configuration — is completed on iPhone. If the car connects beforehand, CarPlay shows a brief notice rather than any in-car setup flow.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Prepared for Apple CarPlay entitlement review &middot; <a href="https://cartdunedin.net">cartdunedin.net</a><br>
+  Contact <a href="mailto:jwoodynj@gmail.com">jwoodynj@gmail.com</a> &middot; &copy; 2026 CartDunedin, Dunedin, Florida
+</footer>
+
+</body>
+</html>
