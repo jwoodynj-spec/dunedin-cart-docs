@@ -29,21 +29,27 @@
 <header><a href="index.html"><img src="assets/emblem.png" alt=""><span>Cart<span class="o">Dunedin</span></span></a></header>
 <main>
   <h1>Privacy Policy</h1>
-  <div class="meta">Last updated: July 13, 2026</div>
+  <div class="meta">Last updated: December 7, 2026</div>
   <p style="margin-top: 16px;">CartDunedin is designed with a zero-tracking, privacy-first model. This policy describes exactly what the app does and does not do with your data.</p>
   <h2>What we collect</h2>
-  <p><strong>Nothing is collected, transmitted, sold, shared, or profiled.</strong> CartDunedin has no backend server, no account system, no analytics, and no advertising or tracking SDKs of any kind.</p>
+  <p><strong>We collect nothing. No data is ever sent to us, and nothing is sold, shared, or profiled.</strong> CartDunedin has no backend server, no account system, no analytics, and no advertising or tracking SDKs of any kind. Golf-cart routes are computed entirely on your device.</p>
   <h2>Location</h2>
   <p>CartDunedin requests "When In Use" location access solely to:</p>
   <ul>
     <li>show your current position on the map, and</li>
     <li>compute golf-cart-legal directions from your location.</li>
   </ul>
-  <p style="margin-top: 8px;">Your location is used only on your device, only while the app is open, and is never stored, logged, or transmitted anywhere. You can deny or revoke location access at any time in iOS Settings; the app will still let you browse the map and search destinations, but cannot show your position or start turn-by-turn routing without it.</p>
+  <p style="margin-top: 8px;">Your location is never stored, logged, or sent to us. Golf-cart routing runs on your device. Some map features use Apple Maps services, so your location is shared with Apple when you use them (see <a href="#third-parties">Third parties</a>).</p>
+  <p style="margin-top: 8px;">Location is used while the app is open. During an active trip, or while CarPlay is connected, it keeps receiving your location with the screen locked so turn-by-turn guidance keeps working; iOS shows its location indicator whenever this happens, and it stops when the trip ends or CarPlay disconnects. If you allow only Approximate Location, the app may ask for precise location for the current session when you start a trip, so it can place you on the correct side of Alt-19, CR-1 and other crossing-only roads.</p>
+  <p style="margin-top: 8px;">You can deny or revoke location access at any time in iOS Settings; the app will still let you browse the map and search destinations, but cannot show your position or start turn-by-turn routing without it.</p>
   <h2>Favorites &amp; recents</h2>
   <p>Destinations you save as favorites &mdash; and a short list of your recent destinations shown on the home screen &mdash; are stored only on your device (using Apple's standard local storage). The app never uploads, syncs, or shares them with us or anyone else. Like other app data, they may be included in your own device backups (iCloud Backup or a computer backup), which only you control. Deleting the app deletes them.</p>
-  <h2>Third parties</h2>
-  <p>CartDunedin uses only Apple's native MapKit and CarPlay frameworks. It does not integrate any third-party mapping, analytics, or advertising SDK.</p>
+  <h2 id="third-parties">Third parties</h2>
+  <p>CartDunedin uses only Apple's native MapKit and CarPlay frameworks. It does not integrate any third-party mapping, analytics, or advertising SDK. Two services outside your device are involved:</p>
+  <ul>
+    <li><strong>Apple Maps.</strong> The map itself, destination search, traffic-aware arrival times, walking directions, and drawing your route along the street map are provided by Apple. To do this, your search text and relevant locations are sent to Apple and handled under <a href="https://www.apple.com/legal/privacy/data/en/apple-maps/">Apple's Maps privacy policy</a>. That information goes to Apple, never to us.</li>
+    <li><strong>City of Dunedin public map data.</strong> The app downloads Dunedin's public golf-cart street network and approved crossings from the city's public GIS map server. These requests contain no personal information, no location, and no search text &mdash; like any web request, the server can see your device's IP address.</li>
+  </ul>
   <h2>Children's privacy</h2>
   <p>CartDunedin does not knowingly collect personal information from anyone, including children, because it does not collect personal information at all.</p>
   <h2>Changes to this policy</h2>
