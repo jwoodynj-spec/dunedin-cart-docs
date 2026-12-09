@@ -87,13 +87,13 @@
   html.splash #splash { display: flex; }
   #splash { position: fixed; inset: 0; z-index: 1000; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
     background: radial-gradient(ellipse at 50% 32%, rgba(30,88,110,.5), rgba(30,88,110,0) 60%), #0F2C41; transition: opacity .7s ease; }
-  #splash .sp-coin { width: min(300px, 68vw); aspect-ratio: 1; border-radius: 50%; background: #F3F3F3; overflow: hidden;
+  #splash .sp-coin { width: min(375px, 80vw); aspect-ratio: 1; border-radius: 50%; background: #F3F3F3; overflow: hidden;
     box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(198,220,230,.14); transition: transform .7s cubic-bezier(.3,.7,.3,1); }
   #splash video { display: block; width: 100%; height: 100%; object-fit: cover;
     -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 99%); mask-image: radial-gradient(closest-side, #000 86%, transparent 99%); }
-  #splash .sp-word { font-family: 'Sora'; font-weight: 800; font-size: 34px; letter-spacing: -.025em; margin-top: 30px; }
+  #splash .sp-word { font-family: 'Sora'; font-weight: 800; font-size: clamp(44px, 12vw, 64px); letter-spacing: -.025em; line-height: 1; margin-top: 36px; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
   #splash .sp-word .n { color: #fff; } #splash .sp-word .o { color: #F9A03F; }
-  #splash .sp-tag { font-size: 11px; font-weight: 700; letter-spacing: .26em; color: rgba(198,220,230,.55); margin-top: 11px; }
+  #splash .sp-tag { font-size: 13px; font-weight: 700; letter-spacing: .26em; color: rgba(198,220,230,.7); margin-top: 14px; }
   #splash .sp-word, #splash .sp-tag { opacity: 0; transform: translateY(14px); animation: sp-rise .9s cubic-bezier(.3,.7,.3,1) .7s forwards; }
   @keyframes sp-rise { to { opacity: 1; transform: none; } }
   #splash.out { opacity: 0; pointer-events: none; }
