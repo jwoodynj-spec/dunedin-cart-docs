@@ -3,10 +3,11 @@
 Static site for CartDunedin: promo home + privacy policy + support + terms.
 
 ## Files
-- `index.html` — promo home (hero, screenshot strip, 6 feature cards, approved-crossings list, social placeholders, footer)
+- `index.html` — promo home (launch splash, hero, screenshot strip, 6 feature cards, approved-crossings list, social placeholders, footer)
 - `privacy-policy.html` · `support.html` · `terms.html`
 - `assets/emblem.png`, `assets/appicon.png`
 - `assets/screens/` — home-page screenshots (iPhone 18 Pro simulator; captured with the app repo's `scripts/appstore-screenshots.sh` desk-replay drive)
+- `assets/splash/` — launch splash: the app's loading animation (`design_handoff_cartdunedin_splash/brand/splash-animation.mp4`, first 5.4 s, square-cropped to 480 px) and its first-frame poster. Plays once per browser session; skipped when the visitor prefers reduced motion; click or any key skips it
 - `CNAME` — custom domain (`cartdunedin.net`) — must live at the site root
 
 ## Deploy (dunedin-cart-docs repo)

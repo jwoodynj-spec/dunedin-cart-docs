@@ -10,6 +10,15 @@
 <meta property="og:image" content="https://cartdunedin.net/assets/appicon.png">
 <meta property="og:url" content="https://cartdunedin.net/">
 <link rel="icon" href="assets/emblem.png">
+<script>
+  // Show the launch splash once per visit, and never to people who ask for reduced motion.
+  try {
+    if (!sessionStorage.getItem('splashSeen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('splash');
+      sessionStorage.setItem('splashSeen', '1');
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,9 +80,54 @@
   .socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: rgba(30,88,110,.09); color: #1E586E; }
   .socials a:hover { background: rgba(30,88,110,.18); color: #0F2C41; }
   .socials svg { display: block; }
+
+  /* Launch splash: the app's loading animation, once per visit, then fades into the page */
+  #splash { display: none; }
+  html.splash body { overflow: hidden; }
+  html.splash #splash { display: flex; }
+  #splash { position: fixed; inset: 0; z-index: 1000; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 32%, rgba(30,88,110,.5), rgba(30,88,110,0) 60%), #0F2C41; transition: opacity .7s ease; }
+  #splash .sp-coin { width: min(300px, 68vw); aspect-ratio: 1; border-radius: 50%; background: #F3F3F3; overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(198,220,230,.14); transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+  #splash video { display: block; width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 99%); mask-image: radial-gradient(closest-side, #000 86%, transparent 99%); }
+  #splash .sp-word { font-family: 'Sora'; font-weight: 800; font-size: 34px; letter-spacing: -.025em; margin-top: 30px; }
+  #splash .sp-word .n { color: #fff; } #splash .sp-word .o { color: #F9A03F; }
+  #splash .sp-tag { font-size: 11px; font-weight: 700; letter-spacing: .26em; color: rgba(198,220,230,.55); margin-top: 11px; }
+  #splash .sp-word, #splash .sp-tag { opacity: 0; transform: translateY(14px); animation: sp-rise .9s cubic-bezier(.3,.7,.3,1) .7s forwards; }
+  @keyframes sp-rise { to { opacity: 1; transform: none; } }
+  #splash.out { opacity: 0; pointer-events: none; }
+  #splash.out .sp-coin { transform: scale(1.12); }
 </style>
 </head>
 <body>
+  <div id="splash" aria-hidden="true">
+    <div class="sp-coin"><video src="assets/splash/splash.mp4" poster="assets/splash/splash-poster.jpg" muted playsinline preload="auto"></video></div>
+    <div class="sp-word"><span class="n">Cart</span><span class="o">Dunedin</span></div>
+    <div class="sp-tag">GOLF-CART NAVIGATION</div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement, el = document.getElementById('splash');
+      if (!root.classList.contains('splash')) { el.remove(); return; }
+      var video = el.querySelector('video'), done = false;
+      function finish() {
+        if (done) return; done = true;
+        el.classList.add('out');
+        root.classList.remove('splash');
+        el.style.display = 'flex';            // keep it visible while it fades
+        setTimeout(function () { el.remove(); }, 750);
+      }
+      el.addEventListener('click', finish);
+      document.addEventListener('keydown', finish, { once: true });
+      // Fade as the cart drives toward the viewer (~4.6s into the clip).
+      video.addEventListener('timeupdate', function () { if (video.currentTime >= 4.6) finish(); });
+      video.addEventListener('ended', finish);
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { setTimeout(finish, 2600); });  // autoplay blocked: hold the still briefly
+      setTimeout(finish, 6000);               // never block the page
+    })();
+  </script>
   <section class="hero">
     <div class="coin"><img src="assets/emblem.png" alt="CartDunedin emblem"></div>
     <div class="wordmark"><span class="n">Cart</span><span class="o">Dunedin</span></div>
