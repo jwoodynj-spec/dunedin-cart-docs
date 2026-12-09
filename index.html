@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CartDunedin — Golf-cart navigation for Dunedin, Florida</title>
-<meta name="description" content="Turn-by-turn golf-cart navigation on Dunedin's approved network, with every crossing called out. CarPlay ready.">
+<meta name="description" content="Turn-by-turn golf-cart navigation for Dunedin, Florida. Routes stay on the city's golf-cart network and cross Alt-19, CR-1, SR-580 and Patricia only at approved crossings. Works with CarPlay.">
+<meta property="og:title" content="CartDunedin — Golf-cart navigation for Dunedin">
+<meta property="og:description" content="Routes on the city's golf-cart network, with every approved crossing called out. Works with CarPlay.">
+<meta property="og:image" content="https://cartdunedin.net/assets/appicon.png">
+<meta property="og:url" content="https://cartdunedin.net/">
 <link rel="icon" href="assets/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
@@ -12,25 +16,63 @@
   * { box-sizing: border-box; margin: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: #F2F0EA; color: #0F2C41; -webkit-font-smoothing: antialiased; }
   a { color: #1E586E; text-decoration: none; } a:hover { color: #0F2C41; }
-  .sora { font-family: 'Sora', system-ui, sans-serif; }
-  .hero { background: linear-gradient(180deg, #0F2C41, #14374F); color: #fff; padding: 72px 24px 84px; text-align: center; }
+  .hero { background: linear-gradient(180deg, #0F2C41, #14374F); color: #fff; padding: 72px 24px 170px; text-align: center; }
   .coin { width: 132px; height: 132px; border-radius: 66px; background: #fff; margin: 0 auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 7px rgba(198,220,230,.18), 0 22px 54px rgba(0,0,0,.4); }
   .coin img { width: 108px; height: 108px; object-fit: contain; }
   .wordmark { font-family: 'Sora'; font-weight: 800; font-size: clamp(42px, 8vw, 70px); letter-spacing: -.02em; line-height: 1; margin-top: 26px; }
   .wordmark .o { color: #F7820D; } .wordmark .n { color: #fff; }
   h1 { font-family: 'Sora'; font-weight: 800; font-size: clamp(22px, 3.6vw, 32px); letter-spacing: -.01em; line-height: 1.2; margin-top: 16px; color: #C6DCE6; }
-  .sub { font-size: 17px; line-height: 1.6; color: #C6DCE6; max-width: 520px; margin: 16px auto 0; }
+  .sub { font-size: 17px; line-height: 1.6; color: #C6DCE6; max-width: 560px; margin: 16px auto 0; }
   .cta { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 27px; background: #F7820D; color: #fff; font-weight: 700; font-size: 16px; margin-top: 30px; box-shadow: 0 8px 24px rgba(247,130,13,.45); }
   .cta:hover { color: #fff; filter: brightness(1.05); }
-  .features { max-width: 1120px; margin: 48px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { background: rgba(255,255,255,.88); border: 0.5px solid rgba(255,255,255,.7); border-radius: 20px; box-shadow: 0 10px 30px rgba(15,44,65,.12); padding: 24px 22px; }
+  .cta-note { font-size: 13px; color: #8FB0C0; margin-top: 12px; }
+
+  .phone { border-radius: 38px; padding: 9px; background: #0B1F2E; box-shadow: 0 24px 50px rgba(15,44,65,.28); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+
+  section.block { max-width: 1120px; margin: 72px auto 0; padding: 0 24px; }
+  .eyebrow { font-family: 'Sora'; font-weight: 700; font-size: 11px; letter-spacing: .08em; color: #C0650A; text-transform: uppercase; text-align: center; }
+  h2.title { font-family: 'Sora'; font-weight: 800; font-size: clamp(22px, 3.2vw, 30px); letter-spacing: -.01em; line-height: 1.2; text-align: center; margin-top: 8px; }
+  .lede { font-size: 16px; line-height: 1.65; color: #34434E; max-width: 640px; margin: 14px auto 0; text-align: center; }
+
+  /* Screenshots: overlap the hero's bottom edge; four across, scroll sideways on narrow screens */
+  .shots-wrap { max-width: 1120px; margin: -120px auto 0; padding: 0 24px; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .shot figure { margin: 0; }
+  .shot figcaption { text-align: center; margin-top: 14px; }
+  .shot figcaption b { display: block; font-family: 'Sora'; font-weight: 700; font-size: 15px; }
+  .shot figcaption span { display: block; font-size: 13px; line-height: 1.5; color: #51606C; margin-top: 3px; }
+  @media (max-width: 860px) {
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 12px; }
+    .shot { flex: 0 0 64%; scroll-snap-align: center; }
+  }
+
+  .features { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+  .card { background: rgba(255,255,255,.88); border: 0.5px solid rgba(255,255,255,.7); border-radius: 20px; box-shadow: 0 10px 30px rgba(15,44,65,.10); padding: 24px 22px; }
   .tile { width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
-  .card h2 { font-family: 'Sora'; font-weight: 700; font-size: 16.5px; margin-top: 14px; }
-  .card p { font-size: 13.5px; line-height: 1.6; color: #51606C; margin-top: 6px; }
-  .strip { text-align: center; padding: 54px 24px 10px; }
-  .strip p { font-size: 14.5px; color: #51606C; max-width: 560px; margin: 8px auto 0; line-height: 1.6; }
-  .strip .sora { font-size: 20px; font-weight: 800; }
-  footer { text-align: center; padding: 44px 24px 54px; font-size: 13px; color: #7C8D98; }
+  .card h3 { font-family: 'Sora'; font-weight: 700; font-size: 16.5px; margin-top: 14px; }
+  .card p { font-size: 14px; line-height: 1.6; color: #51606C; margin-top: 6px; }
+
+  .crossings { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .road { background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: 0 10px 30px rgba(15,44,65,.08); border-top: 5px solid #F7820D; }
+  .road h3 { font-family: 'Sora'; font-weight: 800; font-size: 17px; }
+  .road .aka { font-size: 12.5px; color: #7C8D98; margin-top: 2px; min-height: 1.2em; }
+  .road ul { list-style: none; padding: 0; margin-top: 12px; }
+  .road li { font-size: 14.5px; line-height: 1.5; padding: 6px 0 6px 22px; position: relative; color: #34434E; }
+  .road li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border-radius: 6px; border: 3px solid #F7820D; background: #fff; }
+  .fine { font-size: 13px; line-height: 1.6; color: #7C8D98; max-width: 680px; margin: 18px auto 0; text-align: center; }
+
+  .privacy { margin: 72px auto 0; max-width: 1120px; padding: 0 24px; }
+  .privacy .panel { background: #0F2C41; color: #C6DCE6; border-radius: 24px; padding: 40px 32px; text-align: center; }
+  .privacy .panel h2 { color: #fff; font-family: 'Sora'; font-weight: 800; font-size: clamp(21px, 3vw, 27px); }
+  .privacy .panel p { font-size: 15.5px; line-height: 1.65; max-width: 640px; margin: 12px auto 0; }
+  .privacy .panel a { color: #FFB060; text-decoration: underline; }
+  .pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .pills span { font-size: 13.5px; font-weight: 600; color: #fff; background: rgba(198,220,230,.14); border-radius: 16px; padding: 7px 14px; }
+
+  footer { text-align: center; padding: 56px 24px 54px; font-size: 13px; color: #7C8D98; }
   footer nav { display: flex; gap: 22px; justify-content: center; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
   .follow { font-family: 'Sora'; font-weight: 700; font-size: 10.5px; letter-spacing: .02em; color: #8A99A3; margin-bottom: 12px; }
   .socials { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
@@ -43,26 +85,89 @@
   <section class="hero">
     <div class="coin"><img src="assets/emblem.png" alt="CartDunedin emblem"></div>
     <div class="wordmark"><span class="n">Cart</span><span class="o">Dunedin</span></div>
-    <h1>Golf-cart routes for Dunedin.</h1>
-    <p class="sub">Turn-by-turn golf-cart navigation for Dunedin, Florida — built on the city's published golf-cart network, with approved crossings called out.</p>
+    <h1>Golf-cart navigation, built for Dunedin.</h1>
+    <p class="sub">Car directions send you down roads a golf cart can't use. CartDunedin gives you turn-by-turn routes on the city's golf-cart network, and crosses the big roads only where the city allows it.</p>
     <a class="cta" href="#" title="Swap this href for the App Store link at launch">Coming soon to the App Store</a>
+    <p class="cta-note">For iPhone, with Apple CarPlay</p>
   </section>
 
-  <section class="features">
-    <div class="card">
-      <div class="tile" style="background: rgba(124,172,92,.16);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L4 8 L12 8 L12 14 L20 14"></path><circle cx="20" cy="14" r="2" fill="#4E7A35" stroke="none"></circle></svg></div>
-      <h2>Cart-legal routing</h2>
-      <p>Routes are built on the City of Dunedin's published golf-cart street network, so they're designed to keep you off roads carts can't use. ETAs are estimated at your cart's speed.</p>
+  <section class="shots-wrap" aria-label="App screenshots">
+    <div class="shots">
+      <div class="shot"><figure>
+        <div class="phone"><img src="assets/screens/01-home-map.jpg" alt="CartDunedin map of Dunedin showing approved crossings and a list of saved places"></div>
+        <figcaption><b>Know where carts can cross</b><span>Approved crossings are marked on the map. Favorites show cart ETAs.</span></figcaption>
+      </figure></div>
+      <div class="shot"><figure>
+        <div class="phone"><img src="assets/screens/02-route-options.jpg" alt="Directions to Dunedin Brewery with three cart routes, each listing its time, distance and number of crossings"></div>
+        <figcaption><b>Pick your route</b><span>Every option shows cart-speed time, distance and how many crossings it takes.</span></figcaption>
+      </figure></div>
+      <div class="shot"><figure>
+        <div class="phone"><img src="assets/screens/03-crossing.jpg" alt="Orange crossing banner telling the driver to stop before crossing a major road"></div>
+        <figcaption><b>Every crossing called out</b><span>An orange heads-up before each major-road crossing: stop, then cross when clear.</span></figcaption>
+      </figure></div>
+      <div class="shot"><figure>
+        <div class="phone"><img src="assets/screens/04-arrival.jpg" alt="Guidance banner reading Arrive at Dunedin Brewery, 100 feet ahead"></div>
+        <figcaption><b>Right to the door</b><span>Spoken turn-by-turn with a GPS speed readout, all the way to the front door.</span></figcaption>
+      </figure></div>
     </div>
-    <div class="card">
-      <div class="tile" style="background: rgba(247,130,13,.13);"><span style="width: 18px; height: 18px; border-radius: 10px; background: #fff; border: 4px solid #F7820D; display: block;"></span></div>
-      <h2>Approved crossings</h2>
-      <p>Alt-19, CR-1, SR-580 and Patricia can only be crossed where the city allows it. CartDunedin routes you to those crossings and calls each one out — loud and orange. Stop, then cross when clear.</p>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">What it does</div>
+    <h2 class="title">Routes that know the cart rules</h2>
+    <p class="lede">CartDunedin works out every route itself, on your iPhone, from the City of Dunedin's public golf-cart map. It is not car directions with a filter on top.</p>
+    <div class="features">
+      <div class="card">
+        <div class="tile" style="background: rgba(124,172,92,.16);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L4 8 L12 8 L12 14 L20 14"></path><circle cx="20" cy="14" r="2" fill="#4E7A35" stroke="none"></circle></svg></div>
+        <h3>Cart-legal routing</h3>
+        <p>Routes stay on the streets the city opens to golf carts. Alternate routes let you trade a few minutes for fewer crossings.</p>
+      </div>
+      <div class="card">
+        <div class="tile" style="background: rgba(247,130,13,.13);"><span style="width: 18px; height: 18px; border-radius: 10px; background: #fff; border: 4px solid #F7820D; display: block;"></span></div>
+        <h3>Approved crossings only</h3>
+        <p>Alt-19, CR-1 / Keene, SR-580 and Patricia are crossed only at the city's eight approved crossings, and each one is called out as you approach.</p>
+      </div>
+      <div class="card">
+        <div class="tile" style="background: rgba(30,88,110,.12);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E586E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 A8 8 0 0 1 20 16"></path><path d="M12 16 L16 10"></path></svg></div>
+        <h3>Real cart-speed ETAs</h3>
+        <p>Travel times use your cart's speed, not a car's. A live GPS speed readout shows where you stand against Florida's 25&nbsp;MPH cart limit.</p>
+      </div>
+      <div class="card">
+        <div class="tile" style="background: rgba(124,172,92,.16);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"></circle><circle cx="18" cy="12" r="2"></circle><circle cx="6" cy="18" r="2"></circle><path d="M8 6 H14 a3 3 0 0 1 0 6 M16 12 H10 a3 3 0 0 0 0 6 H8"></path></svg></div>
+        <h3>Multi-stop trips</h3>
+        <p>Add stops, drag to reorder, and share your ETA. Favorites are saved on your iPhone.</p>
+      </div>
+      <div class="card">
+        <div class="tile" style="background: #0F2C41;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 V11 L7 6.5 H17 L19 11 V16"></path><path d="M5 11 H19"></path><circle cx="8" cy="15.5" r="1.4"></circle><circle cx="16" cy="15.5" r="1.4"></circle></svg></div>
+        <h3>Works with CarPlay</h3>
+        <p>Turn-by-turn guidance and crossing call-outs on your cart's CarPlay display, plus a Live Activity on your iPhone's Lock Screen.</p>
+      </div>
+      <div class="card">
+        <div class="tile" style="background: rgba(247,130,13,.13);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0650A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11 a7 7 0 0 0 14 0 M12 18 V21"></path></svg></div>
+        <h3>Hands-free when moving</h3>
+        <p>Typing locks while the cart is moving. Say a place instead, or hand the phone to a passenger.</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="tile" style="background: #0F2C41;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 V11 L7 6.5 H17 L19 11 V16"></path><path d="M5 11 H19"></path><circle cx="8" cy="15.5" r="1.4"></circle><circle cx="16" cy="15.5" r="1.4"></circle></svg></div>
-      <h2>Works with CarPlay</h2>
-      <p>Turn-by-turn guidance and crossing call-outs on your cart's display — plus a GPS speed readout against Florida's 25&nbsp;MPH cart limit.</p>
+  </section>
+
+  <section class="block" id="crossings">
+    <div class="eyebrow">The crossings</div>
+    <h2 class="title">Eight places to cross the big roads</h2>
+    <p class="lede">Dunedin lets golf carts cross its major roads only at these points. CartDunedin routes you to them and never along the major roads themselves.</p>
+    <div class="crossings">
+      <div class="road"><h3>Alt-19</h3><div class="aka"></div><ul><li>Palm Blvd.</li><li>Monroe St.</li></ul></div>
+      <div class="road"><h3>CR-1</h3><div class="aka">continuing south as Keene Rd.</div><ul><li>Michigan Blvd.</li><li>San Christopher Dr.</li><li>Falcon Dr. / Amberlea Dr. N</li></ul></div>
+      <div class="road"><h3>SR-580</h3><div class="aka">Skinner Blvd. / Main St.</div><ul><li>Bass Blvd.</li><li>Douglas Ave.</li></ul></div>
+      <div class="road"><h3>Patricia Ave.</h3><div class="aka"></div><ul><li>Manor Dr. S / Knollwood Dr.</li></ul></div>
+    </div>
+    <p class="fine">From the City of Dunedin's public golf-cart map. The city can change crossings, and posted signs always take priority.</p>
+  </section>
+
+  <section class="privacy">
+    <div class="panel">
+      <h2>No account. No ads. No tracking.</h2>
+      <p>CartDunedin has no sign-up and no analytics, and it doesn't send your trips, searches or favorites to us. Routes are worked out on your iPhone; place search uses Apple Maps. The <a href="privacy-policy.html">Privacy Policy</a> has the details.</p>
+      <div class="pills"><span>Routes computed on device</span><span>Favorites stay on your iPhone</span><span>No sign-up</span></div>
     </div>
   </section>
 
@@ -75,7 +180,7 @@
       <a href="#" title="Snapchat — link coming soon" aria-label="Snapchat"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 c3 0 5 2.2 5 5.2 0 .8-.05 1.5-.1 2.1 .5.3 1.2-.2 1.7.2 .4.4 0 1-.7 1.3 -.5.2-1.2.4-1.4 1 .8 1.7 2.3 2.6 3.7 2.8 -.3 1-1.7 1.2-2.9 1.4 -.3.05-.4.5-.5.9 -1 0-1.8-.5-2.9-.5 -1 0-1.8.5-2.9.5 -.1-.4-.2-.85-.5-.9 -1.2-.2-2.6-.4-2.9-1.4 1.4-.2 2.9-1.1 3.7-2.8 -.2-.6-.9-.8-1.4-1 -.7-.3-1.1-.9-.7-1.3 .5-.4 1.2.1 1.7-.2 -.05-.6-.1-1.3-.1-2.1 0-3 2-5.2 5-5.2 Z"></path></svg></a>
     </div>
     <nav><a href="privacy-policy.html">Privacy</a><a href="support.html">Support</a><a href="terms.html">Terms</a><a href="mailto:jwoodynj@gmail.com">Contact</a></nav>
-    <p style="max-width: 560px; margin: 0 auto 14px; line-height: 1.55;">Routes are guidance only — posted signs and traffic laws always come first. CartDunedin is an independent app by JW Advisory LLC and is not affiliated with or endorsed by the City of Dunedin.</p>
+    <p style="max-width: 560px; margin: 0 auto 14px; line-height: 1.55;">Routes are guidance only. Posted signs and traffic laws always come first. CartDunedin is an independent app by JW Advisory LLC and is not affiliated with or endorsed by the City of Dunedin.</p>
     © 2026 CartDunedin · Dunedin, Florida · cartdunedin.net
   </footer>
 </body>

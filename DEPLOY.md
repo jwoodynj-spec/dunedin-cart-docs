@@ -3,9 +3,10 @@
 Static site for CartDunedin: promo home + privacy policy + support + terms.
 
 ## Files
-- `index.html` — promo home (hero, 4 feature cards, social placeholders, footer)
+- `index.html` — promo home (hero, screenshot strip, 6 feature cards, approved-crossings list, privacy panel, social placeholders, footer)
 - `privacy-policy.html` · `support.html` · `terms.html`
 - `assets/emblem.png`, `assets/appicon.png`
+- `assets/screens/` — home-page screenshots (iPhone 18 Pro simulator; captured with the app repo's `scripts/appstore-screenshots.sh` desk-replay drive)
 - `CNAME` — custom domain (`cartdunedin.net`) — must live at the site root
 
 ## Deploy (dunedin-cart-docs repo)
