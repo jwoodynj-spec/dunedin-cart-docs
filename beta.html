@@ -92,9 +92,9 @@
 </main>
 <footer><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><br><br>© 2026 CartDunedin · cartdunedin.net</footer>
 <script>
-  // Where requests go. Leave FORM_ENDPOINT empty to open the visitor's email app with a
-  // pre-filled message to BETA_INBOX. To collect silently instead, create a free form at
-  // formspree.io (or similar), paste its URL here, and the form will POST there.
+  // Sign-ups are saved to a Google Sheet through a small Google Apps Script web app
+  // (source: beta-setup/sheet-receiver.gs). Paste the deployed web app URL below.
+  // While it is empty, the form falls back to opening an email to BETA_INBOX.
   var FORM_ENDPOINT = "";
   var BETA_INBOX = "jwoodynj@gmail.com";
 
@@ -106,11 +106,12 @@
     var name = $("name").value.trim(), email = $("email").value.trim();
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.className = "err"; st.textContent = "Please enter your name and a valid email address."; return; }
     if (!$("agree").checked || !$("over18").checked) { st.className = "err"; st.textContent = "Please check both boxes to continue."; return; }
-    var data = { name: name, apple_account_email: email, device: $("device").value.trim(), carplay: $("carplay").value, agreed_to_beta_terms: "yes", agreed_at: new Date().toISOString() };
+    var data = { name: name, apple_account_email: email, device: $("device").value.trim(), carplay: $("carplay").value, agreed_to_beta_terms: "yes", over_18: "yes", agreed_at: new Date().toISOString() };
     if (FORM_ENDPOINT) {
       st.className = ""; st.textContent = "Sending…";
-      fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw 0; $("f").reset(); st.className = "ok"; st.textContent = "Thanks! You're on the list. Watch for a TestFlight invitation from Apple."; })
+      // text/plain + no-cors avoids a CORS preflight that Apps Script can't answer; the response is opaque.
+      fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+        .then(function () { $("f").reset(); st.className = "ok"; st.textContent = "Thanks! You're on the list. Watch for a TestFlight invitation from Apple."; })
         .catch(function () { st.className = "err"; st.textContent = "Something went wrong. Please email " + BETA_INBOX + " instead."; });
     } else {
       var body = "Please add me to the CartDunedin beta.\n\nName: " + name + "\nApple Account email: " + email + "\niPhone / iOS: " + (data.device || "-") + "\nCarPlay: " + (data.carplay || "-") + "\nI agreed to the beta terms on the sign-up page: yes (" + data.agreed_at + ")";
