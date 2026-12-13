@@ -56,7 +56,7 @@
     <li><strong>Install TestFlight</strong> on the iPhone you'll test with. It's Apple's free app for beta testing.<br>
       <a class="btn alt" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight on the App Store</a></li>
     <li><strong>Send us your Apple Account email</strong> using the form below. Use the email address of the Apple Account (Apple ID) signed in on your iPhone. TestFlight invitations only work for that exact address. To check it, open Settings on your iPhone and tap your name at the top.</li>
-    <li><strong>Watch for your invitation.</strong> We'll add you to the beta and Apple will email you an invitation from TestFlight, usually within a day. Check spam if you don't see it.</li>
+    <li><strong>Confirm your email, then watch for your invitation.</strong> We'll email you a confirmation link. After you click it, we'll add you to the beta and Apple will email you an invitation from TestFlight, usually within a day. Check spam if you don't see either email.</li>
     <li><strong>Accept and install.</strong> Open the invitation email on your iPhone and tap <em>View in TestFlight</em> (or <em>Redeem</em>), then tap <em>Accept</em> and <em>Install</em> in the TestFlight app.</li>
     <li><strong>Try it out and tell us what you find.</strong> In TestFlight, tap CartDunedin, then <em>Send Beta Feedback</em>. You can also take a screenshot in the app and TestFlight will offer to send it with a note. Crashes are reported to us automatically.</li>
   </ol>
@@ -132,7 +132,7 @@
       st.className = ""; st.textContent = "Sending…";
       // text/plain + no-cors avoids a CORS preflight that Apps Script can't answer; the response is opaque.
       fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(function () { $("f").reset(); tsToken = ""; if (window.turnstile && TURNSTILE_SITEKEY) turnstile.reset(); st.className = "ok"; st.textContent = "Thanks! You're on the list. Watch for a TestFlight invitation from Apple."; })
+        .then(function () { $("f").reset(); tsToken = ""; if (window.turnstile && TURNSTILE_SITEKEY) turnstile.reset(); st.className = "ok"; st.textContent = "Thanks! Check your email for a confirmation link (look in spam if you don't see it). Once you confirm, we'll add you to the beta."; })
         .catch(function () { st.className = "err"; st.textContent = "Something went wrong. Please email " + BETA_INBOX + " instead."; });
     } else {
       var body = "Please add me to the CartDunedin beta.\n\nName: " + name + "\nApple Account email: " + email + "\niPhone / iOS: " + data.device + "\nCarPlay: " + (data.carplay || "-") + "\nI agreed to the beta terms on the sign-up page: yes (" + data.agreed_at + ")";
