@@ -1,0 +1,20 @@
+Hi {{NAME}},
+
+Thanks for signing up for the CartDunedin beta. Confirm your email with this link:
+
+{{LINK}}
+
+What happens next
+1. After you confirm, we add you to TestFlight.
+2. Apple emails you a TestFlight invitation, usually within a day.
+3. Open that email on your iPhone and tap View in TestFlight to install.
+
+You'll need Apple's TestFlight app on your iPhone:
+https://apps.apple.com/app/testflight/id899247664
+
+If you didn't sign up, you can ignore this email.
+
+--
+CartDunedin, Dunedin, Florida
+support@cartdunedin.net
+https://cartdunedin.net

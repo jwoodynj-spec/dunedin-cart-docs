@@ -4,76 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Join the CartDunedin Beta</title>
 <link rel="icon" href="assets/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg:#F2F0EA; --card:rgba(255,255,255,.92); --ink:#0F2C41; --body:#34434E; --muted:#5A6B76; --link:#1E586E;
+    --btn:#C25400; --btn-hover:#A84E00; --btn-ink:#FFFFFF; --alt:#0F2C41; --alt-ink:#FFFFFF;
+    --field:#FFFFFF; --field-line:#8A99A3; --line:#E6E3DB; --note:#F2F0EA; --num:#0F2C41; --num-ink:#FFFFFF;
+    --focus:#1E586E; --ok:#1E7A46; --ok-bg:#E6F1E9; --err:#B3261E; --err-bg:#FBE9E7; --rule:#F7820D;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0E2131; --card:#13293A; --ink:#FFFFFF; --body:#D3DEE4; --muted:#9DB4C2; --link:#C6DCE6;
+      --btn:#FF9A2E; --btn-hover:#FFB25E; --btn-ink:#0F2C41; --alt:#C6DCE6; --alt-ink:#0F2C41;
+      --field:#0E2131; --field-line:#6B8396; --line:#2A4356; --note:#1C3242; --num:#C6DCE6; --num-ink:#0F2C41;
+      --focus:#C6DCE6; --ok:#8FD06E; --ok-bg:rgba(143,208,110,.12); --err:#FF8A80; --err-bg:rgba(255,138,128,.12);
+    }
+  }
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: #F2F0EA; color: #0F2C41; -webkit-font-smoothing: antialiased; }
-  a { color: #1E586E; text-decoration: underline; } a:hover { color: #0F2C41; }
-  header { max-width: 720px; margin: 0 auto; padding: 26px 24px 0; }
-  header .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Sora'; font-weight: 800; font-size: 13px; letter-spacing: .02em; }
-  header img { width: 34px; height: 34px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; } a:hover { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+  header { max-width: 720px; margin: 0 auto; padding: 22px 20px 0; }
+  header .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Sora', system-ui, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .02em; color: var(--ink); }
+  header .coin { width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(15,44,65,.1); }
+  header img { width: 30px; height: 30px; display: block; }
   header .o { color: #F7820D; }
-  main { max-width: 720px; margin: 20px auto 40px; padding: 36px 34px 40px; background: rgba(255,255,255,.9); border: 0.5px solid rgba(255,255,255,.7); border-radius: 22px; box-shadow: 0 8px 26px rgba(15,44,65,.08); }
-  h1 { font-family: 'Sora'; font-weight: 800; font-size: 30px; letter-spacing: -.02em; }
-  h2 { font-family: 'Sora'; font-weight: 700; font-size: 17px; margin: 30px 0 8px; }
-  p, li { font-size: 15px; line-height: 1.65; color: #34434E; }
-  p { margin-top: 8px; }
+  main { max-width: 720px; margin: 16px 10px 32px; padding: 0 18px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 26px rgba(15,44,65,.08); }
+  .rule { width: 48px; height: 4px; background: var(--rule); border-radius: 0 0 3px 3px; margin-bottom: 24px; }
+  h1 { font-family: 'Sora', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+  h2 { font-family: 'Sora', system-ui, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; margin: 34px 0 8px; color: var(--ink); }
+  p, li { font-size: 16px; line-height: 1.6; color: var(--body); }
+  p { margin-top: 10px; }
+  strong, em { color: var(--ink); }
+  .lead { margin-top: 12px; }
+  /* At-a-glance */
+  .glance { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 8px; }
+  .glance li { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+  .glance b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--num); color: var(--num-ink); font: 700 12px/24px Arial, sans-serif; text-align: center; }
+  /* Steps */
   ol.steps { list-style: none; padding: 0; counter-reset: s; }
-  ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 14px 44px; }
-  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: #0F2C41; color: #fff; font: 700 14px 'Sora', sans-serif; display: grid; place-items: center; }
-  ol.steps strong { color: #0F2C41; }
-  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: #F7820D; color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; margin-top: 8px; box-shadow: 0 6px 18px rgba(247,130,13,.35); border: 0; cursor: pointer; font-family: inherit; }
-  .btn:hover { color: #fff; }
-  .btn.alt { background: #0F2C41; box-shadow: none; }
-  .note { background: #F2F0EA; border-radius: 14px; padding: 14px 16px; margin-top: 14px; font-size: 14px; }
-  form { margin-top: 12px; }
-  label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; color: #0F2C41; }
-  label small { font-weight: 400; color: #5C6C77; }
-  input[type=text], input[type=email], select { width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; border: 1px solid #C9D1D6; border-radius: 12px; background: #fff; color: #0F2C41; }
-  input:focus, select:focus { outline: 2px solid #F7820D; outline-offset: 1px; }
-  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; line-height: 1.55; color: #34434E; margin-top: 18px; }
-  .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
-  .hint { font-size: 13px; color: #5C6C77; margin-top: 6px; }
-  #ts { margin-top: 16px; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 6px 0 16px 44px; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 30px; height: 30px; border-radius: 50%; background: var(--num); color: var(--num-ink); font: 700 14px/30px 'Sora', Arial, sans-serif; text-align: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border-radius: 26px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: var(--btn-hover); color: var(--btn-ink); }
+  .btn.alt { background: var(--alt); color: var(--alt-ink); min-height: 44px; font-size: 15px; margin-top: 10px; padding: 10px 20px; }
+  .btn.alt:hover { color: var(--alt-ink); opacity: .9; }
+  .note { background: var(--note); border-radius: 14px; padding: 14px 16px; margin-top: 18px; font-size: 15px; }
+  .note p { margin: 0; font-size: 15px; }
+  /* Form */
+  form { margin-top: 6px; }
+  .req { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  label { display: block; font-weight: 600; font-size: 15px; margin: 20px 0 6px; color: var(--ink); }
+  label small { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=email], select { display: block; width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16px; border: 1.5px solid var(--field-line); border-radius: 12px; background: var(--field); color: var(--ink); }
+  select { -webkit-appearance: none; appearance: none; padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%238A99A3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 15px center; }
+  input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
+  .hint { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 6px; }
+  fieldset { border: 0; padding: 0; margin: 28px 0 0; }
+  legend { font-family: 'Sora', system-ui, sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); padding: 0; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; font-size: 15px; line-height: 1.55; color: var(--body); margin: 12px 0 0; padding: 12px 14px; min-height: 48px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--field); cursor: pointer; }
+  .check input { margin: 1px 0 0; width: 24px; height: 24px; flex: none; accent-color: var(--btn); cursor: pointer; }
+  .check input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .check:has(input:checked) { border-color: var(--focus); }
+  .terms-lead { display: block; color: var(--ink); font-weight: 600; }
+  .terms { display: block; margin-top: 6px; }
+  .terms > span { display: block; position: relative; padding-left: 16px; margin-top: 4px; }
+  .terms > span::before { content: ""; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+  .terms-agree { display: block; margin-top: 8px; }
+  .trust { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 18px; }
+  #ts { margin: 18px -8px 0; display: flex; justify-content: center; }
+  #ts:empty { display: none; }
+  .submit { width: 100%; margin-top: 22px; }
   .hp { position: absolute; left: -9999px; }
-  #status { margin-top: 14px; font-size: 14px; font-weight: 600; }
-  .ok { color: #1E7A46; } .err { color: #B3261E; }
-  footer { text-align: center; padding: 0 24px 48px; font-size: 13px; color: #7C8D98; }
-  footer a { text-decoration: none; font-weight: 600; margin: 0 10px; }
+  #status { margin-top: 16px; font-size: 15px; font-weight: 600; line-height: 1.5; }
+  #status:empty { display: none; }
+  #status.ok { color: var(--ok); background: var(--ok-bg); padding: 12px 14px; border-radius: 12px; }
+  #status.err { color: var(--err); background: var(--err-bg); padding: 12px 14px; border-radius: 12px; }
+  footer { text-align: center; padding: 0 20px 44px; font-size: 14px; color: var(--muted); }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; margin: 0 8px; }
+  @media (min-width: 560px) {
+    header { padding: 26px 24px 0; }
+    main { margin: 20px auto 40px; padding: 0 34px 40px; }
+    h1 { font-size: 30px; }
+    .submit { width: auto; min-width: 240px; }
+    #ts { margin: 18px 0 0; justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<header><span class="brand"><img src="assets/emblem.png" alt=""><span>Cart<span class="o">Dunedin</span></span></span></header>
+<header><span class="brand"><span class="coin"><img src="assets/emblem.png" width="30" height="30" alt=""></span><span>Cart<span class="o">Dunedin</span></span></span></header>
 <main>
+  <div class="rule" aria-hidden="true"></div>
   <h1>Join the CartDunedin beta</h1>
-  <p style="margin-top: 14px;">Thanks for helping test CartDunedin, turn-by-turn golf-cart navigation for Dunedin, FL, built on the city's cart-legal road network and approved crossings. The beta runs through Apple's TestFlight. Setup takes about five minutes.</p>
+  <p class="lead">Thanks for helping test CartDunedin, turn-by-turn golf-cart navigation for Dunedin, FL, built on the city's cart-legal road network and approved crossings. The beta runs through Apple's TestFlight. Setup takes about five minutes.</p>
 
-  <h2>How to get started</h2>
-  <ol class="steps">
-    <li><strong>Install TestFlight</strong> on the iPhone you'll test with. It's Apple's free app for beta testing.<br>
-      <a class="btn alt" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight on the App Store</a></li>
-    <li><strong>Send us your Apple Account email</strong> using the form below. Use the email address of the Apple Account (Apple ID) signed in on your iPhone. TestFlight invitations only work for that exact address. To check it, open Settings on your iPhone and tap your name at the top.</li>
-    <li><strong>Confirm your email, then watch for your invitation.</strong> We'll email you a confirmation link. After you click it, we'll add you to the beta and Apple will email you an invitation from TestFlight, usually within a day. Check spam if you don't see either email.</li>
-    <li><strong>Accept and install.</strong> Open the invitation email on your iPhone and tap <em>View in TestFlight</em> (or <em>Redeem</em>), then tap <em>Accept</em> and <em>Install</em> in the TestFlight app.</li>
-    <li><strong>Try it out and tell us what you find.</strong> In TestFlight, tap CartDunedin, then <em>Send Beta Feedback</em>. You can also take a screenshot in the app and TestFlight will offer to send it with a note. Crashes are reported to us automatically.</li>
-  </ol>
+  <ul class="glance" aria-label="How it works">
+    <li><b aria-hidden="true">1</b><span>Request an invitation below.</span></li>
+    <li><b aria-hidden="true">2</b><span>Confirm your email.</span></li>
+    <li><b aria-hidden="true">3</b><span>Accept Apple's TestFlight invitation and install.</span></li>
+  </ul>
 
-  <div class="note"><strong>Good to know:</strong> Beta builds expire after 90 days, and TestFlight will remind you to update as new builds arrive. Test in a real cart if you can, and never use your phone while driving. Have a passenger do it, or pull over. Posted signs and local law always take priority over the app.</div>
-
-  <h2>Request your invitation</h2>
+  <h2 id="request">Request your invitation</h2>
+  <p class="req">All fields are required unless marked optional.</p>
   <form id="f" novalidate>
     <label for="name">Your name</label>
-    <input id="name" type="text" autocomplete="name" required>
+    <input id="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
 
-    <label for="email">Apple Account email <small>(the one on your iPhone)</small></label>
-    <input id="email" type="email" autocomplete="email" inputmode="email" required>
+    <label for="email">Apple Account email</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="email-hint" required>
+    <p class="hint" id="email-hint">Use the email of the Apple Account signed in on your iPhone. TestFlight invitations only work for that exact address. To check it, open Settings and tap your name at the top.</p>
 
     <label for="device">Your iPhone model</label>
-    <select id="device" required><option value="">Select…</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 16e</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option><option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option><option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option><option>iPhone SE (3rd generation)</option><option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option><option>iPhone SE (2nd generation)</option><option>iPhone XS Max</option><option>iPhone XS</option><option>iPhone XR</option><option>Other / not sure</option></select>
-    <p class="hint">Not sure? Open Settings &gt; General &gt; About and look at "Model Name". CartDunedin needs iOS 17 or later.</p>
+    <select id="device" aria-describedby="device-hint" required><option value="">Select…</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 16e</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option><option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option><option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option><option>iPhone SE (3rd generation)</option><option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option><option>iPhone SE (2nd generation)</option><option>iPhone XS Max</option><option>iPhone XS</option><option>iPhone XR</option><option>Other / not sure</option></select>
+    <p class="hint" id="device-hint">Not sure? Open Settings &gt; General &gt; About and look at "Model Name". CartDunedin needs iOS 17 or later.</p>
 
     <label for="ios">iOS version <small>(Settings &gt; General &gt; About)</small></label>
     <select id="ios" required><option value="">Select…</option><option>iOS 27</option><option>iOS 26</option><option>iOS 18</option><option>iOS 17</option><option>Older than iOS 17</option><option>Newer than iOS 27</option><option>Not sure</option></select>
@@ -83,22 +134,48 @@
 
     <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    <label class="check"><input id="agree" type="checkbox" required>
-      <span>I understand this is pre-release software that may contain bugs and may not work correctly, so I won't rely on it as my only means of navigation and will always follow posted signs and local laws. I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I'm okay with CartDunedin using my email only to invite me to TestFlight and contact me about the beta. Feedback I send may be used to improve the app. I can leave the beta at any time.</span></label>
+    <fieldset>
+      <legend>Before you join</legend>
+      <label class="check"><input id="agree" type="checkbox" required>
+        <span>
+          <span class="terms-lead">I understand and agree:</span>
+          <span class="terms">
+            <span>This is pre-release software. It may contain bugs and may not work correctly.</span>
+            <span>I won't rely on it as my only means of navigation, and I will always follow posted signs and local laws.</span>
+            <span>I'm okay with CartDunedin using my email only to invite me to TestFlight and contact me about the beta.</span>
+            <span>Feedback I send may be used to improve the app.</span>
+            <span>I can leave the beta at any time.</span>
+          </span>
+          <span class="terms-agree">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+        </span></label>
 
-    <label class="check"><input id="over18" type="checkbox" required>
-      <span>I'm 18 or older.</span></label>
+      <label class="check"><input id="over18" type="checkbox" required>
+        <span>I'm 18 or older.</span></label>
+    </fieldset>
+
+    <p class="trust"><strong>How we use your email:</strong> only to invite you to TestFlight and to contact you about the beta.</p>
 
     <div id="ts"></div>
 
-    <button class="btn" type="submit">Request invitation</button>
+    <button class="btn submit" type="submit">Request invitation</button>
     <div id="status" role="status" aria-live="polite"></div>
   </form>
+
+  <h2>What happens next</h2>
+  <ol class="steps">
+    <li><strong>Confirm your email.</strong> We'll email you a confirmation link. Tap <em>Confirm my email</em>. Check spam if you don't see it.</li>
+    <li><strong>Install TestFlight</strong> on the iPhone you'll test with, if you haven't already. It's Apple's free app for beta testing.<br>
+      <a class="btn alt" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight on the App Store</a></li>
+    <li><strong>Accept and install.</strong> After you confirm, we'll add you to the beta and Apple will email you an invitation from TestFlight, usually within a day. Open it on your iPhone and tap <em>View in TestFlight</em> (or <em>Redeem</em>), then tap <em>Accept</em> and <em>Install</em>.</li>
+    <li><strong>Try it out and tell us what you find.</strong> In TestFlight, tap CartDunedin, then <em>Send Beta Feedback</em>. You can also take a screenshot in the app and TestFlight will offer to send it with a note. Crashes are reported to us automatically.</li>
+  </ol>
+
+  <div class="note"><p><strong>Good to know:</strong> Beta builds expire after 90 days, and TestFlight will remind you to update as new builds arrive. Test in a real cart if you can, and never use your phone while driving. Have a passenger do it, or pull over. Posted signs and local law always take priority over the app.</p></div>
 
   <h2>Questions?</h2>
   <p>Email <a href="mailto:support@cartdunedin.net">support@cartdunedin.net</a> and a human will answer.</p>
 </main>
-<footer><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><br><br>© 2026 CartDunedin · cartdunedin.net</footer>
+<footer><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><br>© 2026 CartDunedin · cartdunedin.net</footer>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
   // Sign-ups are saved to a Google Sheet through a small Google Apps Script web app
