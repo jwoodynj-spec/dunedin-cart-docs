@@ -2,7 +2,7 @@
 
 ## Contact
 
-Questions, bug reports, or feature requests: **jwoodynj@gmail.com**
+Questions, bug reports, or feature requests: **support@cartdunedin.net**
 
 ## Frequently asked questions
 

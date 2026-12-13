@@ -7,6 +7,10 @@
 // To change this script later: Deploy > Manage deployments > Edit > New version (keeps the same URL).
 // The first deploy asks you to authorize sending email and contacting external services.
 //
+// This project also needs four HTML files (Files > + > HTML), named exactly, with the contents of the
+// same-named files in beta-setup/apps-script/ of the repo:
+//   verification-email  confirm-success  confirm-invalid-or-expired  confirm-no-link
+//
 // Optional CAPTCHA (Cloudflare Turnstile): add a Script Property named TURNSTILE_SECRET
 // (Project Settings > Script Properties) and put the matching site key in beta.html.
 //
@@ -16,8 +20,8 @@
 // L Verification token | M Verified at
 // Status values: "Pending verification" -> "Verified" (by link) -> you set "Invited".
 var SHEET_NAME = 'Sheet1';
-var TERMS_VERSION = '2026-12-11 v1'; // bump if the acceptance wording on beta.html changes
-var MIN_FILL_MS = 4000;              // faster than this = a bot
+var TERMS_VERSION = '2026-12-13 v2'; // bump if the acceptance wording on beta.html changes
+var MIN_FILL_MS = 1500;              // faster than this = a bot (iPhone autofill can be quick)
 var MAX_PER_HOUR = 30;               // overall cap on new sign-ups
 var RESEND_MIN = 10;                 // minutes before a repeat sign-up re-sends the email
 var REPLY_TO = 'support@cartdunedin.net';
@@ -82,38 +86,38 @@ function doPost(e) {
 // The link in the email lands here.
 function doGet(e) {
   var token = String((e && e.parameter && e.parameter.verify) || '').trim();
-  if (!/^[0-9a-f]{64}$/.test(token)) return page_('CartDunedin beta', 'This link isn’t valid. If you signed up, check your email for the confirmation link.');
+  if (!/^[0-9a-f]{64}$/.test(token)) return page_('confirm-no-link', 'Check your email · CartDunedin beta');
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var sh = sheet_();
     var cell = sh.getRange(1, COL.TOKEN, sh.getMaxRows(), 1).createTextFinder(token).matchEntireCell(true).findNext();
-    if (!cell) return page_('CartDunedin beta', 'This link isn’t valid or has expired. Please sign up again at cartdunedin.net/beta.html.');
+    if (!cell) return page_('confirm-invalid-or-expired', 'Link didn’t work · CartDunedin beta');
     var rowNum = cell.getRow();
     if (sh.getRange(rowNum, COL.STATUS).getValue() === 'Pending verification') {
       sh.getRange(rowNum, COL.STATUS).setValue('Verified');
       sh.getRange(rowNum, COL.VERIFIED).setValue(new Date());
     }
-    return page_('You’re confirmed', 'Thanks! Your email is confirmed. We’ll add you to the CartDunedin beta, and Apple will email you a TestFlight invitation, usually within a day. Check your spam folder if you don’t see it.');
+    return page_('confirm-success', 'You’re confirmed · CartDunedin beta');
   } finally { lock.releaseLock(); }
 }
 
 function sendConfirmation_(email, name, token) {
   var link = ScriptApp.getService().getUrl() + '?verify=' + token;
-  var hi = name ? 'Hi ' + esc_(name) + ',' : 'Hi,';
-  MailApp.sendEmail({
-    to: email,
-    subject: 'Confirm your email for the CartDunedin beta',
-    name: SENDER_NAME,
-    replyTo: REPLY_TO,
-    body: 'Thanks for signing up for the CartDunedin beta.\n\nConfirm your email: ' + link +
-          '\n\nAfter you confirm, we’ll add you to TestFlight and Apple will email you an invitation. ' +
-          'If you didn’t sign up, ignore this message.\n\nCartDunedin',
-    htmlBody: '<p>' + hi + '</p><p>Thanks for signing up for the CartDunedin beta.</p>' +
-              '<p><a href="' + link + '" style="display:inline-block;padding:12px 22px;background:#F7820D;color:#fff;border-radius:22px;text-decoration:none;font-weight:bold">Confirm my email</a></p>' +
-              '<p>After you confirm, we’ll add you to TestFlight and Apple will email you an invitation.</p>' +
-              '<p style="color:#667">If you didn’t sign up, ignore this message.</p><p>CartDunedin</p>'
-  });
+  var greet = name ? 'Hi ' + esc_(name) + ',' : 'Hi there,';
+  // Function replacer, so a "$" in a name is never read as a replacement pattern.
+  var html = HtmlService.createHtmlOutputFromFile('verification-email').getContent()
+    .replace('Hi {{NAME}},', function () { return greet; })
+    .split('{{LINK}}').join(link);
+  var text = (name ? 'Hi ' + name + ',' : 'Hi there,') + '\n\n' +
+    'Thanks for signing up for the CartDunedin beta. Confirm your email with this link:\n\n' + link + '\n\n' +
+    'What happens next\n1. After you confirm, we add you to TestFlight.\n' +
+    '2. Apple emails you a TestFlight invitation, usually within a day.\n' +
+    '3. Open that email on your iPhone and tap View in TestFlight to install.\n\n' +
+    "You'll need Apple's TestFlight app on your iPhone:\nhttps://apps.apple.com/app/testflight/id899247664\n\n" +
+    "If you didn't sign up, you can ignore this email.\n\n--\nCartDunedin, Dunedin, Florida\nsupport@cartdunedin.net\nhttps://cartdunedin.net";
+  MailApp.sendEmail({ to: email, subject: 'Confirm your email for the CartDunedin beta',
+    name: SENDER_NAME, replyTo: REPLY_TO, htmlBody: html, body: text });
 }
 
 // Finds the sign-up tab and makes sure the two extra columns have headers.
@@ -123,8 +127,11 @@ function sheet_() {
   return sh;
 }
 function esc_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function page_(title, msg) {
-  return HtmlService.createHtmlOutput('<div style="font:16px -apple-system,Segoe UI,sans-serif;max-width:480px;margin:48px auto;padding:0 20px;color:#0F2C41"><h2>' +
-    esc_(title) + '</h2><p style="line-height:1.6">' + esc_(msg) + '</p></div>').setTitle('CartDunedin beta');
+// Serves one of the HTML files in this project. addMetaTag is required: HtmlService ignores the
+// viewport tag inside the file, and without it the page renders zoomed out on iPhone.
+function page_(file, title) {
+  return HtmlService.createHtmlOutputFromFile(file)
+    .setTitle(title)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

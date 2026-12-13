@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<base target="_top">
+<title>Check your email · CartDunedin beta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F2F0EA; --card:#FFFFFF; --ink:#0F2C41; --body:#34434E; --muted:#5A6B76; --link:#1E586E;
+          --btn:#C25400; --btn-hover:#A84E00; --btn-ink:#FFFFFF; --rule:#F7820D; --line:#E6E3DB; --tile:#E6EFDF; --tile-ink:#3D7523;
+          --focus:#1E586E; --num:#0F2C41; --num-ink:#FFFFFF; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0E2131; --card:#13293A; --ink:#FFFFFF; --body:#D3DEE4; --muted:#9DB4C2; --link:#C6DCE6;
+            --btn:#FF9A2E; --btn-hover:#FFB25E; --btn-ink:#0F2C41; --line:#2A4356; --tile:rgba(143,208,110,.16); --tile-ink:#8FD06E;
+            --focus:#C6DCE6; --num:#C6DCE6; --num-ink:#0F2C41; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 24px 12px 36px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 16px; font: 800 15px/1 Sora, "Segoe UI", Arial, sans-serif; letter-spacing: .02em; color: var(--ink); }
+  .coin { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(15,44,65,.1); flex: none; }
+  .coin img { width: 32px; height: 32px; display: block; }
+  .brand .o { color: #F7820D; }
+  .card { background: var(--card); border-radius: 22px; padding: 0 22px 28px; box-shadow: 0 8px 26px rgba(15,44,65,.08); border: 1px solid var(--line); }
+  .rule { width: 48px; height: 4px; background: var(--rule); border-radius: 0 0 3px 3px; margin-bottom: 24px; }
+  .mark { width: 48px; height: 48px; border-radius: 50%; background: var(--tile); display: grid; place-items: center; margin-bottom: 14px; }
+  .mark svg { width: 24px; height: 24px; stroke: var(--tile-ink); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .mark.info { background: rgba(30,88,110,.1); } .mark.info svg { stroke: var(--link); }
+  h1 { font: 800 26px/1.2 Sora, "Segoe UI", Arial, sans-serif; letter-spacing: -.01em; color: var(--ink); }
+  h2 { font: 700 17px/1.3 Sora, "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 26px 0 6px; }
+  p, li { font-size: 16px; color: var(--body); }
+  p { margin-top: 10px; }
+  ol { list-style: none; padding: 0; counter-reset: s; margin-top: 6px; }
+  ol li { counter-increment: s; position: relative; padding: 6px 0 6px 40px; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--num); color: var(--num-ink); font: 700 13px/26px Arial, sans-serif; text-align: center; }
+  strong { color: var(--ink); }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 22px; padding: 12px 28px; border-radius: 26px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 17px; text-decoration: none; text-align: center; }
+  .btn:hover { background: var(--btn-hover); color: var(--btn-ink); }
+  .secondary { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 600; font-size: 15px; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 26px; }
+  .foot { text-align: center; font-size: 13px; color: var(--muted); padding: 20px 8px 0; }
+  .foot p { color: var(--muted); font-size: 13px; margin: 0; }
+  @media (min-width: 480px) { .wrap { padding-top: 36px; } .card { padding: 0 34px 34px; } .btn { display: inline-flex; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><span class="coin"><img src="https://cartdunedin.net/assets/emblem.png" width="32" height="32" alt=""></span><span>Cart<span class="o">Dunedin</span></span></header>
+  <main class="card">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="mark info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16.5"/><path d="M12 7.6 V7.7"/></svg></div>
+    <h1>Check your email for the link</h1>
+    <p>This page needs the confirmation link from the email we sent you. Open that email and tap <strong>Confirm my email</strong>.</p>
+    <p>If you copied the link by hand, make sure you copied all of it.</p>
+    <p><a class="secondary" href="https://cartdunedin.net/beta.html">Didn&rsquo;t get an email? Sign up again</a></p>
+  </main>
+  <footer class="foot"><p>Questions? Email <a href="mailto:support@cartdunedin.net">support@cartdunedin.net</a></p></footer>
+</div>
+</body>
+</html>
