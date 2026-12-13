@@ -48,7 +48,7 @@ new version will be published at this same URL.
 
 ## Contact
 
-Questions about this policy: **jwoodynj@gmail.com**
+Questions about this policy: **support@cartdunedin.net**
 
 <!--
 Published at: https://jwoodynj-spec.github.io/dunedin-cart-docs/privacy-policy.html
