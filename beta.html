@@ -36,6 +36,8 @@
   input:focus, select:focus { outline: 2px solid #F7820D; outline-offset: 1px; }
   .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; line-height: 1.55; color: #34434E; margin-top: 18px; }
   .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+  .hint { font-size: 13px; color: #5C6C77; margin-top: 6px; }
+  #ts { margin-top: 16px; }
   .hp { position: absolute; left: -9999px; }
   #status { margin-top: 14px; font-size: 14px; font-weight: 600; }
   .ok { color: #1E7A46; } .err { color: #B3261E; }
@@ -54,7 +56,7 @@
     <li><strong>Install TestFlight</strong> on the iPhone you'll test with. It's Apple's free app for beta testing.<br>
       <a class="btn alt" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight on the App Store</a></li>
     <li><strong>Send us your Apple Account email</strong> using the form below. Use the email address of the Apple Account (Apple ID) signed in on your iPhone. TestFlight invitations only work for that exact address. To check it, open Settings on your iPhone and tap your name at the top.</li>
-    <li><strong>Watch for your invitation.</strong> We'll add you to the beta and Apple will email you an invitation from TestFlight, usually within a day. Check spam if you don't see it.</li>
+    <li><strong>Confirm your email, then watch for your invitation.</strong> We'll email you a confirmation link. After you click it, we'll add you to the beta and Apple will email you an invitation from TestFlight, usually within a day. Check spam if you don't see either email.</li>
     <li><strong>Accept and install.</strong> Open the invitation email on your iPhone and tap <em>View in TestFlight</em> (or <em>Redeem</em>), then tap <em>Accept</em> and <em>Install</em> in the TestFlight app.</li>
     <li><strong>Try it out and tell us what you find.</strong> In TestFlight, tap CartDunedin, then <em>Send Beta Feedback</em>. You can also take a screenshot in the app and TestFlight will offer to send it with a note. Crashes are reported to us automatically.</li>
   </ol>
@@ -69,8 +71,12 @@
     <label for="email">Apple Account email <small>(the one on your iPhone)</small></label>
     <input id="email" type="email" autocomplete="email" inputmode="email" required>
 
-    <label for="device">Your iPhone <small>(optional)</small></label>
-    <input id="device" type="text" placeholder="e.g. iPhone 15, iOS 18">
+    <label for="device">Your iPhone model</label>
+    <select id="device" required><option value="">Select…</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 16e</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option><option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option><option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option><option>iPhone SE (3rd generation)</option><option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option><option>iPhone SE (2nd generation)</option><option>iPhone XS Max</option><option>iPhone XS</option><option>iPhone XR</option><option>Other / not sure</option></select>
+    <p class="hint">Not sure? Open Settings &gt; General &gt; About and look at "Model Name". CartDunedin needs iOS 17 or later.</p>
+
+    <label for="ios">iOS version <small>(Settings &gt; General &gt; About)</small></label>
+    <select id="ios" required><option value="">Select…</option><option>iOS 26</option><option>iOS 18</option><option>iOS 17</option><option>Older than iOS 17</option><option>Newer / beta</option><option>Not sure</option></select>
 
     <label for="carplay">Do you use CarPlay in your cart or car? <small>(optional)</small></label>
     <select id="carplay"><option value="">Select…</option><option>Yes</option><option>No</option><option>Not sure</option></select>
@@ -83,38 +89,53 @@
     <label class="check"><input id="over18" type="checkbox" required>
       <span>I'm 18 or older.</span></label>
 
+    <div id="ts"></div>
+
     <button class="btn" type="submit">Request invitation</button>
     <div id="status" role="status" aria-live="polite"></div>
   </form>
 
   <h2>Questions?</h2>
-  <p>Email <a href="mailto:jwoods@jwadvisory.net">jwoods@jwadvisory.net</a> and a human will answer.</p>
+  <p>Email <a href="mailto:support@cartdunedin.net">support@cartdunedin.net</a> and a human will answer.</p>
 </main>
 <footer><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><br><br>© 2026 CartDunedin · cartdunedin.net</footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
   // Sign-ups are saved to a Google Sheet through a small Google Apps Script web app
-  // (source: beta-setup/sheet-receiver.gs). Paste the deployed web app URL below.
-  // While it is empty, the form falls back to opening an email to BETA_INBOX.
+  // (source: beta-setup/sheet-receiver.gs). While FORM_ENDPOINT is empty, the form falls back to email.
   var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycby4IRdo4SDER1F_B54aKd_ELPjqUcIiNGip3ug71vcnZrwOKsuOj60IMrSNN0VWIih_/exec";
-  var BETA_INBOX = "jwoods@jwadvisory.net";
+  var BETA_INBOX = "support@cartdunedin.net";
+  // Cloudflare Turnstile (free CAPTCHA). Paste the SITE key here to turn the check on; the matching
+  // SECRET key goes in the Apps Script's Script Properties as TURNSTILE_SECRET. Empty = no CAPTCHA.
+  var TURNSTILE_SITEKEY = "";
 
   var $ = function (id) { return document.getElementById(id); };
-  var st = $("status");
+  var st = $("status"), loadedAt = Date.now(), tsToken = "";
+
+  if (TURNSTILE_SITEKEY) {
+    var tries = 0, t = setInterval(function () {
+      if (window.turnstile) { clearInterval(t); turnstile.render("#ts", { sitekey: TURNSTILE_SITEKEY, callback: function (tok) { tsToken = tok; } }); }
+      else if (++tries > 100) clearInterval(t);
+    }, 100);
+  }
+
   $("f").addEventListener("submit", function (e) {
     e.preventDefault();
     if ($("website").value) return; // honeypot
     var name = $("name").value.trim(), email = $("email").value.trim();
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.className = "err"; st.textContent = "Please enter your name and a valid email address."; return; }
+    if (!$("device").value || !$("ios").value) { st.className = "err"; st.textContent = "Please choose your iPhone model and iOS version."; return; }
     if (!$("agree").checked || !$("over18").checked) { st.className = "err"; st.textContent = "Please check both boxes to continue."; return; }
-    var data = { name: name, apple_account_email: email, device: $("device").value.trim(), carplay: $("carplay").value, agreed_to_beta_terms: "yes", over_18: "yes", agreed_at: new Date().toISOString() };
+    if (TURNSTILE_SITEKEY && !tsToken) { st.className = "err"; st.textContent = "Please complete the security check."; return; }
+    var data = { name: name, apple_account_email: email, device: $("device").value + ", " + $("ios").value, carplay: $("carplay").value, agreed_to_beta_terms: "yes", over_18: "yes", agreed_at: new Date().toISOString(), elapsed_ms: Date.now() - loadedAt, turnstile: tsToken };
     if (FORM_ENDPOINT) {
       st.className = ""; st.textContent = "Sending…";
       // text/plain + no-cors avoids a CORS preflight that Apps Script can't answer; the response is opaque.
       fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(function () { $("f").reset(); st.className = "ok"; st.textContent = "Thanks! You're on the list. Watch for a TestFlight invitation from Apple."; })
+        .then(function () { $("f").reset(); tsToken = ""; if (window.turnstile && TURNSTILE_SITEKEY) turnstile.reset(); st.className = "ok"; st.textContent = "Thanks! Check your email for a confirmation link (look in spam if you don't see it). Once you confirm, we'll add you to the beta."; })
         .catch(function () { st.className = "err"; st.textContent = "Something went wrong. Please email " + BETA_INBOX + " instead."; });
     } else {
-      var body = "Please add me to the CartDunedin beta.\n\nName: " + name + "\nApple Account email: " + email + "\niPhone / iOS: " + (data.device || "-") + "\nCarPlay: " + (data.carplay || "-") + "\nI agreed to the beta terms on the sign-up page: yes (" + data.agreed_at + ")";
+      var body = "Please add me to the CartDunedin beta.\n\nName: " + name + "\nApple Account email: " + email + "\niPhone / iOS: " + data.device + "\nCarPlay: " + (data.carplay || "-") + "\nI agreed to the beta terms on the sign-up page: yes (" + data.agreed_at + ")";
       location.href = "mailto:" + BETA_INBOX + "?subject=" + encodeURIComponent("CartDunedin beta request") + "&body=" + encodeURIComponent(body);
       st.className = "ok"; st.textContent = "Your email app should open with the request filled in. Press Send to finish. If nothing opened, email " + BETA_INBOX + " with your name and Apple Account email.";
     }
