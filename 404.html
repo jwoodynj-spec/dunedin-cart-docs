@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found — CartDunedin</title>
+<script>
+  // GitHub Pages serves this page for any missing path. Send the common mistypings of the
+  // beta link (/Beta, /beta/, /BETA.html, …) to the real page, keeping any ?query or #hash.
+  (function () {
+    var p = location.pathname.toLowerCase().replace(/\/+$/, "");
+    if (p === "/beta" || p === "/beta.html" || p === "/beta/index.html") {
+      location.replace("/beta.html" + location.search + location.hash);
+    }
+  })();
+</script>
+<link rel="icon" href="/assets/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: #F2F0EA; color: #0F2C41; -webkit-font-smoothing: antialiased; }
+  a { color: #1E586E; text-decoration: underline; } a:hover { color: #0F2C41; }
+  header { max-width: 720px; margin: 0 auto; padding: 26px 24px 0; }
+  header a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Sora'; font-weight: 800; font-size: 13px; letter-spacing: .02em; }
+  header img { width: 34px; height: 34px; }
+  header .o { color: #F7820D; }
+  main { max-width: 720px; margin: 20px auto 40px; padding: 36px 34px 40px; background: rgba(255,255,255,.9); border: 0.5px solid rgba(255,255,255,.7); border-radius: 22px; box-shadow: 0 8px 26px rgba(15,44,65,.08); }
+  h1 { font-family: 'Sora'; font-weight: 800; font-size: 30px; letter-spacing: -.02em; }
+  p { font-size: 15px; line-height: 1.65; color: #34434E; margin-top: 14px; }
+  footer { text-align: center; padding: 0 24px 48px; font-size: 13px; color: #7C8D98; }
+  footer a { text-decoration: none; font-weight: 600; margin: 0 10px; }
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/assets/emblem.png" alt=""><span>Cart<span class="o">Dunedin</span></span></a></header>
+<main>
+  <h1>Page not found</h1>
+  <p>That page doesn't exist. Looking for the beta? Go to <a href="/beta.html">cartdunedin.net/beta</a>.</p>
+  <p>Or head to the <a href="/">home page</a>, or email <a href="mailto:support@cartdunedin.net">support@cartdunedin.net</a>.</p>
+</main>
+<footer><a href="/">Home</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><br><br>© 2026 CartDunedin · cartdunedin.net</footer>
+</body>
+</html>
