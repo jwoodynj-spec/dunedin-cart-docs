@@ -111,8 +111,8 @@ function sendConfirmation_(email, name, token) {
     .split('{{LINK}}').join(link);
   var text = (name ? 'Hi ' + name + ',' : 'Hi there,') + '\n\n' +
     'Thanks for signing up for the CartDunedin beta. Confirm your email with this link:\n\n' + link + '\n\n' +
-    'What happens next\n1. After you confirm, we add you to TestFlight.\n' +
-    '2. Apple emails you a TestFlight invitation, usually within a day.\n' +
+    'What happens next\n1. After you confirm, you are on the beta list.\n' +
+    '2. When your spot is ready, Apple emails you a TestFlight invitation.\n' +
     '3. Open that email on your iPhone and tap View in TestFlight to install.\n\n' +
     "You'll need Apple's TestFlight app on your iPhone:\nhttps://apps.apple.com/app/testflight/id899247664\n\n" +
     "If you didn't sign up, you can ignore this email.\n\n--\nCartDunedin, Dunedin, Florida\nsupport@cartdunedin.net\nhttps://cartdunedin.net";
