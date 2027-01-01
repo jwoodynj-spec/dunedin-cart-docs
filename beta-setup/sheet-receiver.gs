@@ -28,7 +28,7 @@ var RESEND_MIN = 10;                 // minutes before a repeat sign-up re-sends
 var FROM_EMAIL = 'beta@cartdunedin.net'; // must be a "Send mail as" address in the Gmail account that runs this
 // Page on our own site that forwards to this script's doGet. Gmail rejected emails that linked to script.google.com.
 var CONFIRM_URL = 'https://cartdunedin.net/confirm.html';
-var REPLY_TO = 'support@cartdunedin.net';
+var REPLY_TO = 'beta@cartdunedin.net';
 var SENDER_NAME = 'CartDunedin Beta';
 var COL = { SUBMITTED: 1, NAME: 2, EMAIL: 3, STATUS: 10, NOTES: 11, TOKEN: 12, VERIFIED: 13 };
 // Sign-ups before this got the old email that Gmail rejected (see previewResend and resendPending).
@@ -121,7 +121,7 @@ function sendConfirmation_(email, name, token) {
     '2. When your spot is ready, Apple emails you a TestFlight invitation.\n' +
     '3. Open that email on your iPhone and tap View in TestFlight to install.\n\n' +
     "You'll need Apple's TestFlight app on your iPhone:\nhttps://apps.apple.com/app/testflight/id899247664\n\n" +
-    "If you didn't sign up, you can ignore this email.\n\n--\nCartDunedin, Dunedin, Florida\nsupport@cartdunedin.net\nhttps://cartdunedin.net";
+    "If you didn't sign up, you can ignore this email.\n\n--\nCartDunedin, Dunedin, Florida\nbeta@cartdunedin.net\nhttps://cartdunedin.net";
   // GmailApp, not MailApp: only GmailApp can send from an alias. It throws if FROM_EMAIL isn't set up.
   GmailApp.sendEmail(email, 'Confirm your email for the CartDunedin beta', text,
     { from: FROM_EMAIL, name: SENDER_NAME, replyTo: REPLY_TO, htmlBody: html });
