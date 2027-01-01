@@ -30,7 +30,9 @@ var FROM_EMAIL = 'beta@cartdunedin.net'; // must be a "Send mail as" address in 
 var CONFIRM_URL = 'https://cartdunedin.net/confirm.html';
 var REPLY_TO = 'support@cartdunedin.net';
 var SENDER_NAME = 'CartDunedin Beta';
-var COL = { EMAIL: 3, STATUS: 10, TOKEN: 12, VERIFIED: 13 };
+var COL = { SUBMITTED: 1, NAME: 2, EMAIL: 3, STATUS: 10, NOTES: 11, TOKEN: 12, VERIFIED: 13 };
+// Sign-ups before this got the old email that Gmail rejected (see previewResend and resendPending).
+var RESEND_BEFORE = new Date('2027-01-01T18:38:00Z');
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -133,6 +135,38 @@ function checkSender() {
     throw new Error(FROM_EMAIL + ' is not a "Send mail as" address in this Gmail account. Found: ' + (aliases.join(', ') || 'none'));
   }
   console.log('OK: confirmation emails can be sent from ' + FROM_EMAIL);
+}
+
+// Re-send the confirmation email to people who signed up before RESEND_BEFORE and are still
+// "Pending verification". Run from the editor: previewResend lists them and sends nothing;
+// resendPending sends. Each row sent is marked in Notes, so running it again skips that row.
+function previewResend() {
+  var list = resendList_(sheet_());
+  console.log(list.length + ' to resend:\n' + list.map(function (p) { return 'Row ' + p.row + ': ' + p.name + ' <' + p.email + '>'; }).join('\n'));
+}
+function resendPending() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = sheet_();
+    var list = resendList_(sh);
+    list.forEach(function (p) {
+      sendConfirmation_(p.email, p.name, p.token);
+      sh.getRange(p.row, COL.NOTES).setValue((p.notes ? p.notes + '; ' : '') + 'Resent ' + Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd HH:mm'));
+      console.log('Sent to ' + p.email);
+    });
+    console.log('Done: ' + list.length + ' sent.');
+  } finally { lock.releaseLock(); }
+}
+function resendList_(sh) {
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, COL.VERIFIED).getValues().map(function (v, i) {
+    return { row: i + 2, submitted: v[COL.SUBMITTED - 1], name: String(v[COL.NAME - 1]), email: String(v[COL.EMAIL - 1]).trim(),
+      status: v[COL.STATUS - 1], notes: String(v[COL.NOTES - 1]), token: String(v[COL.TOKEN - 1]) };
+  }).filter(function (p) {
+    return p.status === 'Pending verification' && /^[0-9a-f]{64}$/.test(p.token) &&
+      p.submitted instanceof Date && p.submitted < RESEND_BEFORE && p.notes.indexOf('Resent ') === -1;
+  });
 }
 
 // Finds the sign-up tab and makes sure the two extra columns have headers.
