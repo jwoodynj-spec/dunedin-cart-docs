@@ -6,6 +6,7 @@
 // Copy the web app URL into FORM_ENDPOINT in beta.html.
 // To change this script later: Deploy > Manage deployments > Edit > New version (keeps the same URL).
 // The first deploy asks you to authorize sending email and contacting external services.
+// Before deploying a change to the sender, run checkSender once (it also asks for the Gmail permission).
 //
 // This project also needs four HTML files (Files > + > HTML), named exactly, with the contents of the
 // same-named files in beta-setup/apps-script/ of the repo:
@@ -24,6 +25,9 @@ var TERMS_VERSION = '2026-12-13 v2'; // bump if the acceptance wording on beta.h
 var MIN_FILL_MS = 1500;              // faster than this = a bot (iPhone autofill can be quick)
 var MAX_PER_HOUR = 30;               // overall cap on new sign-ups
 var RESEND_MIN = 10;                 // minutes before a repeat sign-up re-sends the email
+var FROM_EMAIL = 'beta@cartdunedin.net'; // must be a "Send mail as" address in the Gmail account that runs this
+// Page on our own site that forwards to this script's doGet. Gmail rejected emails that linked to script.google.com.
+var CONFIRM_URL = 'https://cartdunedin.net/confirm.html';
 var REPLY_TO = 'support@cartdunedin.net';
 var SENDER_NAME = 'CartDunedin Beta';
 var COL = { EMAIL: 3, STATUS: 10, TOKEN: 12, VERIFIED: 13 };
@@ -83,7 +87,7 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
 }
 
-// The link in the email lands here.
+// The link in the email lands here, by way of confirm.html on cartdunedin.net.
 function doGet(e) {
   var token = String((e && e.parameter && e.parameter.verify) || '').trim();
   if (!/^[0-9a-f]{64}$/.test(token)) return page_('confirm-no-link', 'Check your email · CartDunedin beta');
@@ -103,7 +107,7 @@ function doGet(e) {
 }
 
 function sendConfirmation_(email, name, token) {
-  var link = ScriptApp.getService().getUrl() + '?verify=' + token;
+  var link = CONFIRM_URL + '#' + token;
   var greet = name ? 'Hi ' + esc_(name) + ',' : 'Hi there,';
   // Function replacer, so a "$" in a name is never read as a replacement pattern.
   var html = HtmlService.createHtmlOutputFromFile('verification-email').getContent()
@@ -116,8 +120,19 @@ function sendConfirmation_(email, name, token) {
     '3. Open that email on your iPhone and tap View in TestFlight to install.\n\n' +
     "You'll need Apple's TestFlight app on your iPhone:\nhttps://apps.apple.com/app/testflight/id899247664\n\n" +
     "If you didn't sign up, you can ignore this email.\n\n--\nCartDunedin, Dunedin, Florida\nsupport@cartdunedin.net\nhttps://cartdunedin.net";
-  MailApp.sendEmail({ to: email, subject: 'Confirm your email for the CartDunedin beta',
-    name: SENDER_NAME, replyTo: REPLY_TO, htmlBody: html, body: text });
+  // GmailApp, not MailApp: only GmailApp can send from an alias. It throws if FROM_EMAIL isn't set up.
+  GmailApp.sendEmail(email, 'Confirm your email for the CartDunedin beta', text,
+    { from: FROM_EMAIL, name: SENDER_NAME, replyTo: REPLY_TO, htmlBody: html });
+}
+
+// Run this from the Apps Script editor before deploying. It asks for the Gmail permission and
+// checks that FROM_EMAIL can be used. It sends nothing.
+function checkSender() {
+  var aliases = GmailApp.getAliases().map(function (a) { return a.toLowerCase(); });
+  if (aliases.indexOf(FROM_EMAIL) === -1) {
+    throw new Error(FROM_EMAIL + ' is not a "Send mail as" address in this Gmail account. Found: ' + (aliases.join(', ') || 'none'));
+  }
+  console.log('OK: confirmation emails can be sent from ' + FROM_EMAIL);
 }
 
 // Finds the sign-up tab and makes sure the two extra columns have headers.
