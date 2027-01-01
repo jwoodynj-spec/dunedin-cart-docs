@@ -23,7 +23,7 @@
 var SHEET_NAME = 'Sheet1';
 var TERMS_VERSION = '2026-12-13 v2'; // bump if the acceptance wording on beta.html changes
 var MIN_FILL_MS = 1500;              // faster than this = a bot (iPhone autofill can be quick)
-var MAX_PER_HOUR = 100;              // overall cap on new sign-ups
+var MAX_PER_HOUR = 500;              // overall cap on new sign-ups
 var RESEND_MIN = 10;                 // minutes before a repeat sign-up re-sends the email
 var FROM_EMAIL = 'beta@cartdunedin.net'; // must be a "Send mail as" address in the Gmail account that runs this
 // Page on our own site that forwards to this script's doGet. Gmail rejected emails that linked to script.google.com.
